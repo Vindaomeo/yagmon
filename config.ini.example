@@ -1,0 +1,45 @@
+; ==============================================================================
+;  config.ini.example  -  Configuration template for yagmon.py
+;  Author: Erwin Erkinger
+;
+;  Copy this file to config.ini and adjust to your environment.
+;  On first run, yagmon.py auto-creates config.ini with these defaults.
+; ==============================================================================
+
+[monitor]
+; Sampling interval in seconds (float values supported, e.g. 0.5)
+interval_seconds = 2
+
+; Output log files (relative paths are resolved from the working directory)
+log_file = yagmon.log
+csv_file = yagmon.csv
+
+; Set to false to disable CSV output
+write_csv = true
+
+; Disk path to monitor for usage statistics
+disk_path_windows = C:\
+disk_path_linux   = /
+
+[syslog]
+; Set to true to forward metrics to a remote syslog server
+enabled = false
+
+; Remote syslog server – IP address or hostname
+host = 192.168.1.100
+
+; UDP/TCP port (standard: 514, non-root test: 5514)
+port = 514
+
+; Transport protocol: udp or tcp
+protocol = udp
+
+; Syslog facility: kern user mail daemon auth syslog lpr news uucp cron
+;                  local0 … local7
+facility = local0
+
+; Syslog severity level: emergency alert critical error warning notice info debug
+level = info
+
+; Program name tag embedded in every syslog message
+tag = yagmon

@@ -1,0 +1,61 @@
+# ==============================================================================
+#  service/yagmon.service  -  systemd unit for yagmon.py
+#  Author: Erwin Erkinger
+#
+#  Installation:
+#      sudo cp service/yagmon.service /etc/systemd/system/yagmon.service
+#      sudo systemctl daemon-reload
+#      sudo systemctl enable yagmon
+#      sudo systemctl start  yagmon
+#
+#  Check status / logs:
+#      sudo systemctl status yagmon
+#      journalctl -u yagmon -f
+#
+#  Adjust the following before deploying:
+#    - User / Group       → the account that should run the monitor
+#    - WorkingDirectory   → where config.ini, *.log and *.csv will be written
+#    - ExecStart path     → full path to your Python interpreter + script
+# ==============================================================================
+
+[Unit]
+Description=yagmon — Yet Another Generic Monitor by Erwin Erkinger
+Documentation=https://github.com/YOUR_USERNAME/yagmon
+After=network.target
+
+[Service]
+Type=simple
+
+# --- Run as a dedicated non-root user (recommended) --------------------------
+User=yagmon
+Group=yagmon
+# Create the user with:
+#   sudo useradd -r -s /usr/sbin/nologin -M yagmon
+
+# --- Working directory --------------------------------------------------------
+# config.ini, *.log and *.csv will be written here
+WorkingDirectory=/opt/yagmon
+
+# --- Command ------------------------------------------------------------------
+# Adjust the Python path if you use a virtualenv, e.g.:
+#   ExecStart=/opt/yagmon/.venv/bin/python /opt/yagmon/yagmon.py
+ExecStart=/usr/bin/python3 /opt/yagmon/yagmon.py --interval 2
+
+# --- Restart policy -----------------------------------------------------------
+Restart=on-failure
+RestartSec=10s
+
+# --- Output -------------------------------------------------------------------
+# stdout/stderr go to the journal; access with:  journalctl -u yagmon -f
+StandardOutput=journal
+StandardError=journal
+
+# --- Security hardening -------------------------------------------------------
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/yagmon /var/log/yagmon
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

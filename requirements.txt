@@ -1,0 +1,15 @@
+# ==============================================================================
+#  requirements.txt  -  yagmon
+#  Install with:  pip install -r requirements.txt
+# ==============================================================================
+
+# Core dependency – cross-platform system metrics
+psutil>=5.9.0
+
+# Windows only – CPU temperature via OpenHardwareMonitor WMI namespace
+# Uncomment on Windows if you want temperature readings:
+# wmi>=1.5.1
+
+# Development / testing
+pytest>=7.0.0
+pytest-timeout>=2.1.0
